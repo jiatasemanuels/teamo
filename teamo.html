@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Te amo 💖</title>
+<meta name="claude:search" content="Página romántica animada con fondo rosa degradado, corazones flotantes y destellos. Muestra el mensaje de amor «Yo me tiraría de cualquier puente por ti, te amo». Tarjeta de declaración de amor o detalle romántico.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{
+  --c1:#ff9ac1; --c2:#ffc2d9; --c3:#ffd6e8; --c4:#ff6fa5;
+  --card:rgba(255,255,255,.35); --text:#a1004f; --glow:#ff3d8b;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c1:#7a1743; --c2:#a82a69; --c3:#d14a8f; --c4:#ff6fa5;
+    --card:rgba(255,255,255,.12); --text:#ffe3f0; --glow:#ff8fc0;
+  }
+}
+:root[data-theme="dark"]{
+  --c1:#7a1743; --c2:#a82a69; --c3:#d14a8f; --c4:#ff6fa5;
+  --card:rgba(255,255,255,.12); --text:#ffe3f0; --glow:#ff8fc0;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{
+  margin:0;height:100%;min-height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Quicksand',system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3),var(--c4));
+  background-size:400% 400%;animation:bg 12s ease infinite;
+}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card{
+  position:relative;z-index:2;text-align:center;max-width:620px;width:88%;
+  padding:44px 26px;border-radius:36px;background:var(--card);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:2px solid rgba(255,255,255,.55);
+  box-shadow:0 20px 60px rgba(255,61,139,.35);
+  animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) both, float 6s ease-in-out 1.2s infinite;
+}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(40px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.heart{font-size:72px;display:inline-block;animation:beat 1.2s infinite;filter:drop-shadow(0 0 18px var(--glow))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+h1{
+  font-family:'Dancing Script',cursive,serif;font-size:clamp(34px,8vw,58px);
+  line-height:1.15;margin:14px 0 10px;text-shadow:0 0 22px var(--glow);
+  animation:fadeUp 1.4s .5s both;
+}
+.big{
+  font-family:'Dancing Script',cursive,serif;font-size:clamp(54px,14vw,96px);font-weight:700;
+  margin:6px 0 0;background:linear-gradient(90deg,#ff2e7e,#ff9ac1,#ff2e7e);background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadeUp 1.4s 1s both, shine 3s linear infinite;
+  filter:drop-shadow(0 0 14px rgba(255,255,255,.6));
+}
+@keyframes shine{to{background-position:200% center}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+small{display:block;margin-top:22px;opacity:.8;font-weight:700;animation:fadeUp 1.4s 1.8s both}
+.fl{position:fixed;bottom:-60px;z-index:1;pointer-events:none;animation:rise linear forwards;user-select:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.burst{position:fixed;z-index:3;pointer-events:none;font-size:26px;animation:out 1.2s ease-out forwards}
+@keyframes out{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="heart">💖</div>
+  <h1>Yo me tiraría de cualquier puente por ti</h1>
+  <p class="big">Te amo</p>
+  <small>✨ toca la pantalla ✨</small>
+</main>
+<script>
+var E=['💖','💗','💕','💘','🌸','✨','💞','🌷'];
+function rise(){
+  var s=document.createElement('span');s.className='fl';
+  s.textContent=E[Math.floor(Math.random()*E.length)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.fontSize=(16+Math.random()*34)+'px';
+  s.style.animationDuration=(6+Math.random()*7)+'s';
+  document.body.appendChild(s);
+  setTimeout(function(){s.remove()},14000);
+}
+setInterval(rise,350);
+for(var i=0;i<12;i++)setTimeout(rise,i*120);
+function burst(x,y){
+  for(var i=0;i<12;i++){
+    var b=document.createElement('span');b.className='burst';
+    b.textContent=E[Math.floor(Math.random()*E.length)];
+    var a=Math.random()*6.28,d=60+Math.random()*110;
+    b.style.left=x+'px';b.style.top=y+'px';
+    b.style.setProperty('--x',Math.cos(a)*d+'px');
+    b.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(b);
+    setTimeout(function(el){return function(){el.remove()}}(b),1300);
+  }
+}
+document.addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY)});
+</script>
+</body>
+</html>
